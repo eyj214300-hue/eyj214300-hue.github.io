@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MADI NAIL · 마디네일 수원역점</title>
+  <meta name="description" content="수원역네일 대표 마디네일 수원역점. 수원역 도보 7분, 무료주차, 정품 스와로브스키 인증샵, 12월 이달의 아트 이벤트. 네이버 평점 4.90 (리뷰 1,424건)." />
+  <meta name="keywords" content="수원역네일, 수원역네일샵, 마디네일, 수원마디네일, 매산동네일, 수원역젤네일, 수원역이달의아트" />
+  <meta property="og:title" content="MADI NAIL · 마디네일 수원역점" />
+  <meta property="og:description" content="수원역 도보 7분 · 무료주차 · 12월 이벤트 · 네이버 예약" />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NailSalon",
+    "name": "마디네일 수원역점",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "매산로 51 동인트루빌 1층 102호",
+      "addressLocality": "수원시 팔달구",
+      "addressRegion": "경기도",
+      "postalCode": "16456",
+      "addressCountry": "KR"
+    },
+    "telephone": "+82-507-1429-8030",
+    "openingHours": "Mo-Su 11:00-21:30",
+    "sameAs": [
+      "https://instagram.com/ma_di_nail",
+      "https://m.booking.naver.com/booking/13/bizes/438242"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --bg-elev: #fdfcfa;
+      --bg-warm: #ede7df;
+      --ink: #241b16;
+      --ink-sub: #75655b;
+      --accent: #6b4c38;
+      --accent-soft: rgba(107, 76, 56, 0.09);
+      --line: rgba(36, 27, 22, 0.12);
+      --line-strong: rgba(107, 76, 56, 0.34);
+      --inv-bg: #3e2b20;
+      --inv-ink: #faf6f0;
+      --wash: rgba(107, 76, 56, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #130f0d;
+        --bg-elev: #1b1613;
+        --bg-warm: #201a16;
+        --ink: #f3ede6;
+        --ink-sub: #a8998e;
+        --accent: #c5a188;
+        --accent-soft: rgba(197, 161, 136, 0.12);
+        --line: rgba(243, 237, 230, 0.12);
+        --line-strong: rgba(197, 161, 136, 0.32);
+        --inv-bg: #c5a188;
+        --inv-ink: #17120f;
+        --wash: rgba(197, 161, 136, 0.08);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 0 calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .pad {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* Header */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-family: "Bodoni Moda", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+
+    .meta-top {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-sub);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .subnav {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    .subnav a {
+      color: var(--ink-sub);
+      text-decoration: none;
+    }
+
+    /* Hero with photo */
+    .hero {
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      align-items: flex-end;
+      padding: 36px 24px;
+      color: #faf6f0;
+      background:
+        linear-gradient(180deg, rgba(28, 19, 14, 0.14) 0%, rgba(28, 19, 14, 0.78) 100%),
+        url("images/work1.jpg") center/cover no-repeat;
+    }
+
+    @media (min-width: 740px) {
+      .hero {
+        min-height: 460px;
+        padding: 48px 36px;
+      }
+    }
+
+    .hero-inner {
+      max-width: 560px;
+    }
+
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: "Bodoni Moda", Georgia, serif;
+      font-size: clamp(38px, 7vw, 64px);
+      line-height: 1.04;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+
+    .hero-ko {
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0 0 22px;
+      opacity: 0.92;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .btn-hero {
+      background: #faf6f0;
+      color: #241b16;
+      border-color: #faf6f0;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(36, 27, 22, 0.35);
+      color: #faf6f0;
+      border-color: rgba(250, 246, 240, 0.45);
+    }
+
+    .btn-solid {
+      background: var(--inv-bg);
+      color: var(--inv-ink);
+      border-color: var(--inv-bg);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    /* Section */
+    .sec {
+      padding: 36px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-warm {
+      background: var(--bg-warm);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .sec-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-family: "Bodoni Moda", "Hahmlet", serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .sec-note {
+      font-size: 12px;
+      color: var(--ink-sub);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Portfolio */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .work-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: var(--bg-warm);
+    }
+
+    .work-cap {
+      margin-top: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--ink-sub);
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 2px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      font-weight: 700;
+      border-bottom-color: var(--accent);
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .menu-row.selected {
+      background: var(--wash);
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .menu-info {
+      min-width: 0;
+    }
+
+    .menu-name {
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-mark {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 2px 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .menu-desc {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .menu-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .menu-price {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: transparent;
+    }
+
+    .menu-row.selected .check-box {
+      background: var(--inv-bg);
+      border-color: var(--inv-bg);
+      color: var(--inv-ink);
+    }
+
+    .estimate-bar {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elev);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .estimate-label {
+      font-size: 13px;
+      color: var(--ink-sub);
+    }
+
+    .estimate-total {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .price-footnote {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--ink-sub);
+      line-height: 1.65;
+    }
+
+    /* Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .studio-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+      }
+    }
+
+    .studio-img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--bg-warm);
+    }
+
+    .studio-copy p {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--ink-sub);
+      line-height: 1.75;
+    }
+
+    .studio-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Location */
+    .loc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .loc-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .map-frame {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+    }
+
+    .map-frame iframe {
+      display: block;
+      width: 100%;
+      height: 240px;
+      border: 0;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .info-row {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-k {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-sub);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .info-v {
+      font-size: 14px;
+      font-weight: 500;
+      user-select: text;
+    }
+
+    .link-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    /* Sticky Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .sticky-inner .btn {
+      flex: 1;
+      padding: 13px 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <span class="logo">MADI.</span>
+      <a class="meta-top" href="https://m.booking.naver.com/booking/13/bizes/438242">BOOK NOW ↗</a>
+    </header>
+
+    <nav class="subnav">
+      <a href="#art">COLLECTION</a>
+      <a href="#price">PRICE</a>
+      <a href="#about">STUDIO</a>
+      <a href="#visit">VISIT</a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="kicker">MADI NAIL · SUWON STATION</div>
+        <h1 class="hero-title">Beauty in<br />every detail.</h1>
+        <p class="hero-ko">
+          수원역 도보 7분 · 건물 내 무료주차.<br />
+          당신의 취향과 손 모양에 맞춰 완성하는 정교한 쉐잎과 유지력.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-hero" href="https://m.booking.naver.com/booking/13/bizes/438242">네이버 예약 ↗</a>
+          <a class="btn btn-hero-ghost" href="https://instagram.com/ma_di_nail">INSTAGRAM</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="art">
+      <div class="sec-kicker">01 / PORTFOLIO</div>
+      <div class="sec-head">
+        <h2 class="sec-title">Selected works.</h2>
+        <span class="sec-note">정품 스와로브스키 인증샵</span>
+      </div>
+      <div class="gallery">
+        <div class="work-card">
+          <img src="images/work1.jpg" alt="마디네일 시술 디자인 1" />
+          <div class="work-cap">01 — Nail collection</div>
+        </div>
+        <div class="work-card">
+          <img src="images/work2.jpg" alt="마디네일 시술 디자인 2" />
+          <div class="work-cap">02 — Nail collection</div>
+        </div>
+      </div>
+      <a class="text-link" href="https://m.place.naver.com/nailshop/1092947901/photo">더 많은 디자인 보기 ↗</a>
+    </section>
+
+    <section class="sec sec-warm" id="price">
+      <div class="sec-kicker">02 / DECEMBER EDIT &amp; MENU</div>
+      <div class="sec-head">
+        <h2 class="sec-title">Menu &amp; Offer.</h2>
+        <span class="sec-note">항목을 눌러 예상 견적 확인</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-cat="event">12월 이벤트</button>
+        <button class="tab-btn" data-cat="basic">기본 · 디자인</button>
+        <button class="tab-btn" data-cat="remove">제거 · 보수</button>
+      </div>
+
+      <div id="menuList"></div>
+
+      <div class="estimate-bar">
+        <span class="estimate-label" id="estimateCount">선택한 시술 0개</span>
+        <span class="estimate-total" id="estimateTotal">₩0</span>
+      </div>
+
+      <p class="price-footnote">
+        • 12월 이벤트: 해당 젤 이벤트 무광 추가요금 없음 · 중복 할인 불가<br />
+        • 현금·이체 기준 / 카드 결제 시 정상가 적용
+      </p>
+    </section>
+
+    <section class="sec" id="about">
+      <div class="studio-grid">
+        <img class="studio-img" src="images/studio.jpg" alt="마디네일 수원역점 매장" />
+        <div class="studio-copy">
+          <div class="sec-kicker">03 / OUR STUDIO</div>
+          <h2 class="sec-title">Made for you.</h2>
+          <p>
+            정교한 쉐잎, 섬세한 컬러링, 손상 없는 젤 시스템.<br />
+            공장형 시술이 아닌 1:1 맞춤 케어로 작은 디테일의 차이를 만듭니다.
+            최대 3인 동시 시술이 가능합니다.
+          </p>
+          <div class="studio-meta">네이버 평점 4.90 · 방문자 리뷰 1,424건</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="visit">
+      <div class="sec-kicker">04 / VISIT</div>
+      <div class="sec-head">
+        <h2 class="sec-title">Location.</h2>
+        <span class="sec-note">수원역 도보 7분 · 무료주차</span>
+      </div>
+
+      <div class="loc-grid">
+        <div class="map-frame">
+          <iframe src="https://maps.google.com/maps?q=37.269066,127.006870&z=16&output=embed" loading="lazy" title="마디네일 수원역점 지도"></iframe>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-k">ADDRESS</span>
+            <span class="info-v">경기 수원시 팔달구 매산로 51 동인트루빌 1층 102호</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">HOURS &amp; PARKING</span>
+            <span class="info-v">매일 11:00 – 21:30 · 건물 내 무료주차</span>
+          </div>
+          <div class="info-row">
+            <span class="info-k">CONTACT</span>
+            <span class="info-v">0507-1429-8030</span>
+          </div>
+          <div class="link-row">
+            <a class="text-link" style="margin-top:0" href="https://map.naver.com/p/entry/place/1092947901">네이버 지도 ↗</a>
+            <a class="text-link" style="margin-top:0" href="https://instagram.com/ma_di_nail">인스타그램 ↗</a>
+            <a class="text-link" style="margin-top:0" href="tel:050714298030">전화 문의 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn btn-ghost" href="tel:050714298030">전화 문의</a>
+      <a class="btn btn-solid" href="https://m.booking.naver.com/booking/13/bizes/438242">네이버 예약하기</a>
+    </div>
+  </div>
+
+  <script>
+    const MENU = [
+      { id: "ev_mag", cat: "event", name: "자석젤 · 니트젤 · 글리터", desc: "무광 추가요금 없음 · 12월 한정", price: 45000, tag: "DEC" },
+      { id: "ev_ext", cat: "event", name: "전체 연장", desc: "자연스럽고 견고한 쉐잎 연장", price: 60000, tag: "DEC" },
+      { id: "ev_pedi", cat: "event", name: "발 젤 기본", desc: "깔끔한 젤 패디큐어", price: 40000, tag: "DEC" },
+      { id: "ev_xmas", cat: "event", name: "크리스마스 아트", desc: "시즌 스페셜 디자인 아트", price: 60000, tag: "DEC" },
+
+      { id: "care", cat: "basic", name: "기본 케어", desc: "큐티클 정리 및 쉐잎 정돈", price: 20000 },
+      { id: "color", cat: "basic", name: "케어 + 오버레이 + 컬러추가", desc: "손상 없는 베이스와 쫀쫀한 컬러링", price: 35000, tag: "BEST" },
+      { id: "french", cat: "basic", name: "칼 각 프렌치", desc: "선명하고 깔끔한 프렌치 라인", price: 55000 },
+      { id: "grad", cat: "basic", name: "무결점 그라데이션", desc: "자연스럽게 이어지는 그라데이션", price: 55000 },
+
+      { id: "rem_self", cat: "remove", name: "자샵 제거 (젤 시술 시)", desc: "마디네일 기존 시술 제거", price: 5000 },
+      { id: "rem_other", cat: "remove", name: "타샵 제거 (젤 시술 시)", desc: "타샵 시술 젤 안전 제거", price: 10000 },
+      { id: "wrap", cat: "remove", name: "래핑 (1ea)", desc: "찢어진 손톱 보수", price: 5000 },
+      { id: "ext_one", cat: "remove", name: "연장 (1ea)", desc: "부러진 손톱 1개 연장", price: 10000 }
+    ];
+
+    let activeCat = "event";
+    const menuList = document.getElementById("menuList");
+    const estimateCount = document.getElementById("estimateCount");
+    const estimateTotal = document.getElementById("estimateTotal");
+
+    function isSelected(id) {
+      return localStorage.getItem("madi_sel_" + id) === "1";
+    }
+
+    function toggleItem(id) {
+      localStorage.setItem("madi_sel_" + id, isSelected(id) ? "0" : "1");
+      render();
+    }
+
+    function render() {
+      const items = MENU.filter(m => m.cat === activeCat);
+      menuList.innerHTML = items.map(item => {
+        const sel = isSelected(item.id);
+        return `
+          <div class="menu-row ${sel ? "selected" : ""}" data-id="${item.id}">
+            <div class="menu-info">
+              <div class="menu-name">
+                <span>${item.name}</span>
+                ${item.tag ? `<span class="menu-mark">${item.tag}</span>` : ""}
+              </div>
+              <div class="menu-desc">${item.desc}</div>
+            </div>
+            <div class="menu-right">
+              <span class="menu-price">₩${item.price.toLocaleString("ko-KR")}</span>
+              <span class="check-box">${sel ? "✓" : ""}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      menuList.querySelectorAll(".menu-row").forEach(el => {
+        el.addEventListener("click", () => toggleItem(el.dataset.id));
+      });
+
+      const selectedItems = MENU.filter(m => isSelected(m.id));
+      const sum = selectedItems.reduce((acc, m) => acc + m.price, 0);
+      estimateCount.textContent = `선택한 시술 ${selectedItems.length}개`;
+      estimateTotal.textContent = `₩${sum.toLocaleString("ko-KR")}`;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
