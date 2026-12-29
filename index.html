@@ -363,7 +363,7 @@
     .stat-k { display: block; margin-top: 6px; font-size: 11px; color: var(--ink-3); }
     .stats-asof { margin: 8px 0 0; font-size: 10.5px; color: var(--ink-3); text-align: right; }
 
-    .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; margin-top: 16px; }
+    .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; margin-top: 16px; align-items: stretch; }
     .review-card { display: flex; flex-direction: column; min-width: 0; text-decoration: none; color: inherit; }
     .review-img { display: block; overflow: hidden; border: 1px solid var(--line); background: var(--paper-3); }
     .review-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -375,12 +375,30 @@
       letter-spacing: 0.015em; color: var(--brown-deep);
     }
     .review-cap { margin: 5px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--ink-3); }
-    .review-quote {
-      margin: 0;
-      font-size: 12.5px; line-height: 1.65; color: var(--ink-2); word-break: keep-all;
-      display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+    .review-text-card {
+      position: relative; padding: 17px 15px 13px;
+      border: 1px solid var(--line); background: var(--paper);
+      transition: border-color 0.25s, background 0.25s;
     }
-    .review-author { margin: 6px 0 0; font-size: 10.5px; color: var(--ink-3); }
+    .review-text-card:hover { border-color: var(--line-2); background: #fdfbf8; }
+    .review-text-card::before {
+      content: "\201C"; position: absolute; top: 3px; right: 11px;
+      font-family: var(--serif); font-size: 48px; line-height: 1; color: rgba(140, 109, 88, 0.2);
+      pointer-events: none;
+    }
+    .review-stars { display: block; font-size: 9.5px; letter-spacing: 0.18em; color: var(--brown-mid); }
+    .review-stars b { margin-left: 4px; font-family: var(--serif); font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--brown-deep); }
+    .review-quote {
+      flex: 1 1 auto; margin: 12px 0 14px;
+      font-family: var(--serif-ko); font-size: 12.5px; line-height: 1.82; font-weight: 400;
+      letter-spacing: -0.015em; color: var(--ink); word-break: keep-all;
+    }
+    .review-author { margin: 0; font-size: 10.5px; font-weight: 600; color: var(--ink-2); }
+    .review-meta { margin: 2px 0 0; font-size: 9.5px; line-height: 1.5; color: var(--ink-3); }
+    .review-source {
+      display: block; width: 100%; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+      font-size: 9px; letter-spacing: 0.04em; color: var(--brown-mid);
+    }
     .review-branch {
       display: inline-block; margin-top: 8px; padding: 2px 6px;
       border: 1px solid var(--line);
@@ -669,7 +687,7 @@
         <div id="reviewStats"></div>
         <div class="tabs" id="reviewTabs" role="tablist" aria-label="지점별 후기"></div>
         <div class="review-grid" id="reviewGrid"></div>
-        <p class="footnote">사진은 마디네일 수원역점의 실제 시술·매장 사진이며, 네이버 플레이스에 게시된 사진입니다. 방문자 리뷰 전문과 더 많은 사진은 네이버 플레이스에서 확인할 수 있습니다.</p>
+        <p class="footnote">방문자 후기는 네이버 플레이스에 실제로 게시된 방문자 리뷰에서 발췌했으며, 작성자 닉네임은 네이버 표시를 따랐습니다. 사진은 마디네일 수원역점의 실제 시술·매장 사진입니다. 리뷰 전문과 더 많은 사진은 네이버 플레이스에서 확인할 수 있습니다.</p>
       </div>
     </section>
 
@@ -764,7 +782,7 @@
         naverReview: "https://m.place.naver.com/nailshop/1092947901/review",
         naverPhoto: "https://m.place.naver.com/nailshop/1092947901/photo",
         instagram: "https://instagram.com/ma_di_nail",
-        rating: { score: "4.90", visitor: "1,424", blog: "255", asOf: "2026.12.08" }
+        rating: { score: "4.89", visitor: "1,393", blog: "252", asOf: "2026.12.29" }
       }
     ];
 
@@ -836,14 +854,19 @@
       }
     ];
 
-    /* 6) 03 후기 — 사진 카드 + (추후) 실제 손님 리뷰.
-           지금은 실제 시술·매장 사진(네이버 플레이스)만 넣었고, 지어낸 리뷰 문구는 없습니다.
-           실제 손님 포토리뷰를 확인 후 추가할 때는 아래 형식으로 한 줄을 더하세요:
-           { branchId: "suwon", image: "./images/review_01.jpg", quote: "손님이 남긴 리뷰 문구", author: "작성자 표기", url: "리뷰 링크" }  */
+    /* 6) 03 후기 — 2열 그리드 (텍스트 리뷰 카드 ↔ 공식 사진 카드 교차 배치).
+           · quote 카드: 네이버 플레이스 방문자 리뷰에서 실제로 확인한 원문 발췌 (2026.12.29 확인).
+             지어낸 문구 금지 — 새 리뷰를 넣을 때도 네이버 플레이스에서 확인한 문구만.
+             { branchId: "suwon", quote: "원문 발췌", author: "닉네임", meta: "2026.12.15 · 17번째 방문", score: "5.0" }
+           · 사진 카드: 마디네일 공식 시술·매장 사진. */
     const REVIEWS = [
+      { branchId: "suwon", quote: "항상 보고가는 컬러가 있더라도 현장에서 비슷한 컬러칩으로 3~4가지 발라서 비교하고 골라주시는것도 넘 좋아요. 어쩌다 급해서 다른 곳 가보면 마디네일의 소중함을 더 깨닫게 됩니다.. 최고...💖", author: "픽온", meta: "2026.12.15 · 17번째 방문", score: "5.0" },
       { branchId: "suwon", image: "./images/work1.jpg", title: "Selected work 01", caption: "실제 시술 사진 · 네이버 플레이스", alt: "마디네일 시술 디자인 — 화이트 프렌치와 도트 아트" },
+      { branchId: "suwon", quote: "제거부터 쉐입 컬러 오버레이까지 모든 단계에서 하나하나 너무 친절하게 체크해주셨어요 ㅠㅠ … 특히 쉐입이 진짜 최고입니다.. 연장도 했는데 어디가 연장한 곳인지 티도 안 나요..!!!", author: "seo****", meta: "2026.12.28 · 1번째 방문", score: "5.0" },
+      { branchId: "suwon", image: "./images/work2.jpg", title: "Selected work 02", caption: "실제 시술 사진 · 네이버 플레이스", alt: "마디네일 시술 디자인 — 브라운 그라데이션 네일" },
+      { branchId: "suwon", quote: "연장도 너무 깔끔하고 무엇보다 손톱 밑에 뭐 안 끼게 해주신 곳이 처음이에요 … 피 잘 나는 편이라 항상 약지 큐티클 정리하다 피 났는데 안 난 곳도 여기가처음이에요 … 쉐입 하… 너무 얇고 예쁘됴….", author: "wit****", meta: "2026.12.17 · 1번째 방문", score: "5.0" },
       { branchId: "suwon", image: "./images/studio.jpg", title: "Our studio", caption: "매장 사진 · 네이버 플레이스", alt: "MADI NAIL 사인 조명이 있는 마디네일 매장 내부" },
-      { branchId: "suwon", image: "./images/work2.jpg", title: "Selected work 02", caption: "실제 시술 사진 · 네이버 플레이스", alt: "마디네일 시술 디자인 — 브라운 그라데이션 네일" }
+      { branchId: "suwon", quote: "이번에 새로 들어온 신상 젤 추천해 주셔서 해봤는데 색상이 진짜 너무 제 취향이에요🩵 니트젤에 자석젤이라니...보자마자 이거다 싶었어요ㅎㅎ … 큐티클 제거도 아무 느낌 없이 깔끔하게 해주셔서 이제 다른 곳은 못 가요ㅠㅠ", author: "altj****", meta: "2026.11.14 · 7번째 방문", score: "5.0" }
     ];
 
     /* ────────────────────────────────────────────────────────────
@@ -970,13 +993,21 @@
       const list = REVIEWS.filter((r) => activeReviewBranch === "all" || r.branchId === activeReviewBranch);
       const cards = list.map((r) => {
         const b = branchById(r.branchId) || BRANCHES[0] || {};
+        if (r.quote) {
+          const reviewUrl = r.url || b.naverReview || b.naverPlace || "#";
+          return '<a class="review-card review-text-card" href="' + esc(reviewUrl) + '" target="_blank" rel="noopener" aria-label="' + esc((r.author || "방문자") + "님의 네이버 플레이스 방문자 리뷰 원문 보기") + '">' +
+            '<span class="review-stars" aria-hidden="true">★★★★★<b>' + esc(r.score || "5.0") + '</b></span>' +
+            '<blockquote class="review-quote">' + esc(r.quote) + '</blockquote>' +
+            '<p class="review-author">— ' + esc(r.author || "방문자") + '</p>' +
+            (r.meta ? '<p class="review-meta">' + esc(r.meta) + '</p>' : "") +
+            '<span class="review-source">네이버 플레이스 방문자 리뷰 · 원문 보기 ↗</span>' +
+          "</a>";
+        }
         const url = r.url || b.naverPhoto || b.naverPlace || "#";
-        const body = r.quote
-          ? '<blockquote class="review-quote">“' + esc(r.quote) + "”</blockquote>" + (r.author ? '<p class="review-author">— ' + esc(r.author) + "</p>" : "")
-          : '<p class="review-title">' + esc(r.title || "") + '</p><p class="review-cap">' + esc(r.caption || "") + "</p>";
         return '<a class="review-card" href="' + esc(url) + '" target="_blank" rel="noopener">' +
           '<div class="review-img"><img src="' + esc(r.image) + '" alt="' + esc(r.alt || r.title || "마디네일") + '" loading="lazy" decoding="async" /></div>' +
-          '<div class="review-body">' + body +
+          '<div class="review-body">' +
+            '<p class="review-title">' + esc(r.title || "") + '</p><p class="review-cap">' + esc(r.caption || "") + "</p>" +
             '<span class="review-branch">' + esc(b.name || "") + "</span>" +
           "</div>" +
         "</a>";
@@ -986,7 +1017,7 @@
       let cta = "";
       if (b) {
         const sub = b.rating ? "평점 " + b.rating.score + " · 방문자 리뷰 " + b.rating.visitor : "";
-        cta = '<a class="review-card review-cta" href="' + esc(b.naverPlace || b.naverReview || "#") + '" target="_blank" rel="noopener">' +
+        cta = '<a class="review-card review-cta" href="' + esc(b.naverReview || b.naverPlace || "#") + '" target="_blank" rel="noopener">' +
           "<span>" +
             '<span class="cta-k">NAVER PLACE</span>' +
             '<span class="cta-title">더 많은 사진과<br />후기 보기</span>' +
