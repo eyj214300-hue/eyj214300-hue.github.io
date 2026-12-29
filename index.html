@@ -1000,7 +1000,7 @@
             '<blockquote class="review-quote">' + esc(r.quote) + '</blockquote>' +
             '<p class="review-author">— ' + esc(r.author || "방문자") + '</p>' +
             (r.meta ? '<p class="review-meta">' + esc(r.meta) + '</p>' : "") +
-            '<span class="review-source">네이버 플레이스 방문자 리뷰 · 원문 보기 ↗</span>' +
+            '<span class="review-source">네이버 플레이스 방문자 리뷰 <span aria-hidden="true">↗</span></span>' +
           "</a>";
         }
         const url = r.url || b.naverPhoto || b.naverPlace || "#";
